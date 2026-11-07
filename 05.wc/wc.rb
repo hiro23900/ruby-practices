@@ -5,8 +5,12 @@ require 'optparse'
 
 def main
   options = ARGV.getopts('lwc')
-  puts "ARGVは #{ARGV} です。"
-  puts "optionsは #{options} です。"
+  display_one_data(options) if ARGV.empty?
+end
+
+def display_one_data(options)
+  puts options
+  puts 'display_one_data'
 end
 
 main
