@@ -35,10 +35,10 @@ def display_multiple_data(options, files)
     bytes_sum += bytes.to_i
     puts " #{[lines, words, bytes, file].compact.join(' ')}"
   end
-  puts " #{[lines_sum.to_s.rjust(longest_line_size, ' ') ,
-            words_sum.to_s.rjust(longest_line_size, ' ') ,
-            bytes_sum.to_s.rjust(longest_line_size, ' ') ,
-            "合計"].compact.join(' ')}"
+  puts " #{[lines_sum.to_s.rjust(longest_line_size, ' '),
+            words_sum.to_s.rjust(longest_line_size, ' '),
+            bytes_sum.to_s.rjust(longest_line_size, ' '),
+            '合計'].compact.join(' ')}"
 end
 
 main
