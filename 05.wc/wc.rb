@@ -8,8 +8,8 @@ def main
   options = ARGV.getopts('lwc')
   input_data = $stdin.read if ARGV.empty?
   input_data = File.read(ARGV[0]) if ARGV.size == 1
-  input_data = ARGV if ARGV.size >= 2
-  ARGV.size <= 1 ? display_one_data(options, input_data) : display_multiple_data(options, input_data)
+  files = ARGV if ARGV.size >= 2
+  ARGV.size <= 1 ? display_one_data(options, input_data) : display_multiple_data(options, files)
 end
 
 def display_one_data(options, input_data)
@@ -20,9 +20,25 @@ def display_one_data(options, input_data)
   puts lines + words + bytes
 end
 
-def display_multiple_data(options, input_data)
-  puts options
-  puts input_data
+def display_multiple_data(options, files)
+  longest_line_size = files.map { |file| File.read(file).lines.size }.max.to_s.length.clamp(2, nil)
+  longest_word_size = files.map { |file| File.read(file).split.size }.max.to_s.length.clamp(2, nil)
+  longest_byte_size = files.map { |file| File.read(file).bytesize }.max.to_s.length.clamp(2, nil)
+  options = options.transform_values(&:!) if options.values.none?
+  lines_sum = words_sum = bytes_sum = 0
+  files.map do |file|
+    lines = options['l'] == true ? File.read(file).lines.size.to_s.rjust(longest_line_size, ' ') : nil
+    words = options['w'] == true ? File.read(file).split.size.to_s.rjust(longest_word_size, ' ') : nil
+    bytes = options['c'] == true ? File.read(file).bytesize.to_s.rjust(longest_byte_size, ' ') : nil
+    lines_sum += lines.to_i
+    words_sum += words.to_i
+    bytes_sum += bytes.to_i
+    puts " #{[lines, words, bytes, file].compact.join(' ')}"
+  end
+  puts " #{[lines_sum.to_s.rjust(longest_line_size, ' ') ,
+            words_sum.to_s.rjust(longest_line_size, ' ') ,
+            bytes_sum.to_s.rjust(longest_line_size, ' ') ,
+            "合計"].compact.join(' ')}"
 end
 
 main
