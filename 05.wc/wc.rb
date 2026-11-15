@@ -6,6 +6,7 @@ require 'debug'
 
 def main
   options = ARGV.getopts('lwc')
+  options = options.transform_values(&:!) if options.values.none?
   input_data = $stdin.read if ARGV.empty?
   input_data = File.read(ARGV[0]) if ARGV.size == 1
   files = ARGV if ARGV.size >= 2
@@ -13,7 +14,6 @@ def main
 end
 
 def display_one_data(options, input_data)
-  options = options.transform_values(&:!) if options.values.none?
   lines = options['l'] == true ? input_data.lines.size.to_s.rjust(7, ' ') : ''
   words = options['w'] == true ? input_data.split.size.to_s.rjust(8, ' ') : ''
   bytes = options['c'] == true ? input_data.bytesize.to_s.rjust(8, ' ') : ''
@@ -24,7 +24,6 @@ def display_multiple_data(options, files)
   longest_line_size = files.map { |file| File.read(file).lines.size }.max.to_s.length.clamp(2, nil)
   longest_word_size = files.map { |file| File.read(file).split.size }.max.to_s.length.clamp(2, nil)
   longest_byte_size = files.map { |file| File.read(file).bytesize }.max.to_s.length.clamp(2, nil)
-  options = options.transform_values(&:!) if options.values.none?
   lines_sum = words_sum = bytes_sum = 0
   files.map do |file|
     lines = options['l'] == true ? File.read(file).lines.size.to_s.rjust(longest_line_size, ' ') : nil
