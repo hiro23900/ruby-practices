@@ -35,8 +35,8 @@ def display_multiple_data(options, files)
     puts " #{[lines, words, bytes, file].compact.join(' ')}"
   end
   puts " #{[lines_sum.to_s.rjust(longest_line_size, ' '),
-            words_sum.to_s.rjust(longest_line_size, ' '),
-            bytes_sum.to_s.rjust(longest_line_size, ' '),
+            words_sum.to_s.rjust(longest_word_size, ' '),
+            bytes_sum.to_s.rjust(longest_byte_size, ' '),
             '合計'].compact.join(' ')}"
 end
 
