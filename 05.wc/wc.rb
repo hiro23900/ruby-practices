@@ -26,9 +26,9 @@ def display_multiple_data(options, files)
   longest_byte_size = files.map { |file| File.read(file).bytesize }.max.to_s.length.clamp(2, nil)
   lines_sum = words_sum = bytes_sum = 0
   files.map do |file|
-    lines = options['l'] == true ? File.read(file).lines.size.to_s.rjust(longest_line_size, ' ') : nil
-    words = options['w'] == true ? File.read(file).split.size.to_s.rjust(longest_word_size, ' ') : nil
-    bytes = options['c'] == true ? File.read(file).bytesize.to_s.rjust(longest_byte_size, ' ') : nil
+    lines = File.read(file).lines.size.to_s.rjust(longest_line_size, ' ') if options['l']
+    words = File.read(file).split.size.to_s.rjust(longest_word_size, ' ') if options['w']
+    bytes = File.read(file).bytesize.to_s.rjust(longest_byte_size, ' ') if options['c']
     lines_sum += lines.to_i
     words_sum += words.to_i
     bytes_sum += bytes.to_i
