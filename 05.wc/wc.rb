@@ -35,7 +35,7 @@ def display_multiple_data(options, files)
     puts " #{[lines, words, bytes, file].compact.join(' ')}"
   end
   raw_key_sum = [lines_sum, words_sum, bytes_sum]
-  format_total_line(raw_key_sum, longest_key_size)
+  format_total_line(raw_key_sum)
 end
 
 def format_total_line(raw_key_sum)
