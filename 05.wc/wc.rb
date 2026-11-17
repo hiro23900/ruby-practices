@@ -34,13 +34,19 @@ def display_multiple_data(options, files)
     bytes_sum += bytes.to_i
     puts " #{[lines, words, bytes, file].compact.join(' ')}"
   end
-  key_sum_without_zero = [lines_sum, words_sum, bytes_sum].map do |key_sum|
+  raw_key_sum = [lines_sum, words_sum, bytes_sum]
+  longest_key_size = [longest_line_size, longest_word_size, longest_byte_size]
+  format_total_line(raw_key_sum, longest_key_size)
+end
+
+def format_total_line(raw_key_sum, longest_key_size)
+  key_sum_without_zero = raw_key_sum.map do |key_sum|
     key_sum = nil if key_sum.zero?
     key_sum
   end
-  puts " #{[key_sum_without_zero[0].to_s.rjust(longest_line_size, ' '),
-            key_sum_without_zero[1].to_s.rjust(longest_word_size, ' '),
-            key_sum_without_zero[2].to_s.rjust(longest_byte_size, ' '),
+  puts " #{[key_sum_without_zero[0].to_s.rjust(longest_key_size[0], ' '),
+            key_sum_without_zero[1].to_s.rjust(longest_key_size[1], ' '),
+            key_sum_without_zero[2].to_s.rjust(longest_key_size[2], ' '),
             '合計'].compact.join(' ')}"
 end
 
