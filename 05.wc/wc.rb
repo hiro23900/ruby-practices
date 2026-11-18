@@ -23,7 +23,8 @@ end
 def display_multiple_data(options, files)
   lines_menbers = files.map { |file| File.read(file).lines.size }
   longest_line_size = [lines_menbers.max, lines_menbers.sum].max.to_s.length.clamp(2, nil)
-  longest_word_size = files.map { |file| File.read(file).split.size }.max.to_s.length.clamp(2, nil)
+  words_members = files.map { |file| File.read(file).split.size }
+  longest_word_size = [words_members.max, words_members.sum].max.to_s.length.clamp(2, nil)
   longest_byte_size = files.map { |file| File.read(file).bytesize }.max.to_s.length.clamp(2, nil)
   lines_sum = words_sum = bytes_sum = 0
   files.map do |file|
