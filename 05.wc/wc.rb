@@ -43,8 +43,11 @@ end
 
 def format_total_line(raw_key_sum)
   key_sum_without_zero = raw_key_sum.map do |key_sum|
-    key_sum = nil if key_sum.zero?
-    key_sum
+    if key_sum.zero?
+      nil
+    else
+      key_sum.to_s.rjust(2, ' ')
+    end
   end
   key_sum_without_zero << '合計'
   puts " #{key_sum_without_zero.compact.join(' ')}"
