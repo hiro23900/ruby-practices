@@ -8,16 +8,24 @@ def main
   options = ARGV.getopts('lwc')
   options = options.transform_values(&:!) if options.values.none?
   input_data = $stdin.read if ARGV.empty?
-  input_data = File.read(ARGV[0]) if ARGV.size == 1
+  one_file = ARGV[0]
+  input_file = File.read(ARGV[0]) if ARGV.size == 1
   files = ARGV if ARGV.size >= 2
-  ARGV.size <= 1 ? display_one_data(options, input_data) : display_multiple_data(options, files)
+  ARGV.size <= 1 ? display_one_data(options, input_data, input_file, one_file) : display_multiple_data(options, files)
 end
 
-def display_one_data(options, input_data)
-  lines = options['l'] == true ? input_data.lines.size.to_s.rjust(7, ' ') : ''
-  words = options['w'] == true ? input_data.split.size.to_s.rjust(8, ' ') : ''
-  bytes = options['c'] == true ? input_data.bytesize.to_s.rjust(8, ' ') : ''
-  puts lines + words + bytes
+def display_one_data(options, input_data, input_file, one_file)
+  if input_file.nil?
+    lines = options['l'] == true ? input_data.lines.size.to_s.rjust(7, ' ') : ''
+    words = options['w'] == true ? input_data.split.size.to_s.rjust(8, ' ') : ''
+    bytes = options['c'] == true ? input_data.bytesize.to_s.rjust(8, ' ') : ''
+    puts lines + words + bytes
+  else
+    lines = options['l'] == true ? input_file.lines.size.to_s.rjust(2, ' ') : ''
+    words = options['w'] == true ? input_file.split.size.to_s.rjust(2, ' ') : ''
+    bytes = options['c'] == true ? input_file.bytesize.to_s.rjust(2, ' ') : ''
+    puts lines + words + bytes + " #{one_file}"
+  end
 end
 
 def display_multiple_data(options, files)
