@@ -31,7 +31,7 @@ end
 
 def display_multiple_data(options, files)
   lines_menbers = files.map { |file| File.read(file).lines.size }
-  longest_line_size = [lines_menbers.max, lines_menbers.sum].max.to_s.length.clamp(2, nil)
+  longest_line_size = [lines_menbers.max, lines_menbers.sum].max.to_s.length.clamp(2, nil) + 1
   words_members = files.map { |file| File.read(file).split.size }
   longest_word_size = [words_members.max, words_members.sum].max.to_s.length.clamp(2, nil)
   bytes_members = files.map { |file| File.read(file).bytesize }
@@ -44,7 +44,7 @@ def display_multiple_data(options, files)
     lines_sum += lines.to_i
     words_sum += words.to_i
     bytes_sum += bytes.to_i
-    puts " #{[lines, words, bytes, file].compact.join(' ')}"
+    puts "#{[lines, words, bytes, file].compact.join(' ')}"
   end
   raw_key_sum = [lines_sum, words_sum, bytes_sum]
   format_total_line(raw_key_sum)
@@ -59,7 +59,7 @@ def format_total_line(raw_key_sum)
     end
   end
   key_sum_without_zero << '合計'
-  puts " #{key_sum_without_zero.compact.join(' ')}"
+  puts "#{key_sum_without_zero.compact.join(' ')}"
 end
 
 main
