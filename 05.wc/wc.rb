@@ -44,8 +44,7 @@ def display_multiple_data(options, files)
     lines_sum += lines.to_i
     words_sum += words.to_i
     bytes_sum += bytes.to_i
-    # puts " #{[lines, words, bytes, file].compact.join(' ')}"
-    puts "#{[lines, words, bytes, file].compact.join(' ')}"
+    puts [lines, words, bytes, file].compact.join(' ')
   end
   raw_key_sum = [lines_sum, words_sum, bytes_sum]
   format_total_line(raw_key_sum, options)
@@ -62,7 +61,7 @@ def format_total_line(raw_key_sum, options)
     end
   end
   key_sum_without_zero << '合計'
-  puts "#{key_sum_without_zero.compact.join(' ')}"
+  puts key_sum_without_zero.compact.join(' ')
 end
 
 main
