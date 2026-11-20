@@ -23,10 +23,10 @@ def display_one_data(options, input_data, input_file, one_file)
 end
 
 def format_counts(options, text, widths)
-  lines = options['l'] ? text.lines.size.to_s.rjust(widths[0], ' ') : ''
-  words = options['w'] ? text.split.size.to_s.rjust(widths[1], ' ') : ''
-  bytes = options['c'] ? text.bytesize.to_s.rjust(widths[2], ' ') : ''
-  lines + words + bytes
+  lines = options['l'] ? text.lines.size.to_s.rjust(widths[0], ' ') : nil
+  words = options['w'] ? text.split.size.to_s.rjust(widths[1], ' ') : nil
+  bytes = options['c'] ? text.bytesize.to_s.rjust(widths[2], ' ') : nil
+  " #{lines} #{words} #{bytes}"
 end
 
 def display_multiple_data(options, files)
