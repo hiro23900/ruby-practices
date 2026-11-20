@@ -44,16 +44,19 @@ def display_multiple_data(options, files)
     lines_sum += lines.to_i
     words_sum += words.to_i
     bytes_sum += bytes.to_i
+    # puts " #{[lines, words, bytes, file].compact.join(' ')}"
     puts "#{[lines, words, bytes, file].compact.join(' ')}"
   end
   raw_key_sum = [lines_sum, words_sum, bytes_sum]
-  format_total_line(raw_key_sum)
+  format_total_line(raw_key_sum, options)
 end
 
-def format_total_line(raw_key_sum)
+def format_total_line(raw_key_sum, options)
   key_sum_without_zero = raw_key_sum.map do |key_sum|
     if key_sum.zero?
       nil
+    elsif options['l']
+      " #{key_sum.to_s.rjust(2, ' ')}"
     else
       key_sum.to_s.rjust(2, ' ')
     end
