@@ -26,7 +26,11 @@ def format_counts(options, text, widths)
   lines = options['l'] ? text.lines.size.to_s.rjust(widths[0], ' ') : nil
   words = options['w'] ? text.split.size.to_s.rjust(widths[1], ' ') : nil
   bytes = options['c'] ? text.bytesize.to_s.rjust(widths[2], ' ') : nil
-  " #{lines} #{words} #{bytes}"
+  if options == { 'l' => true, 'w' => true, 'c' => true }
+    " #{[lines, words, bytes].compact.join(' ')}"
+  else
+    [lines, words, bytes].compact.join(' ')
+  end
 end
 
 def display_multiple_data(options, files)
