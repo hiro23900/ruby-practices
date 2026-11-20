@@ -16,16 +16,17 @@ end
 
 def display_one_data(options, input_data, input_file, one_file)
   if input_file.nil?
-    lines = options['l'] == true ? input_data.lines.size.to_s.rjust(7, ' ') : ''
-    words = options['w'] == true ? input_data.split.size.to_s.rjust(8, ' ') : ''
-    bytes = options['c'] == true ? input_data.bytesize.to_s.rjust(8, ' ') : ''
-    puts lines + words + bytes
+    puts format_counts(options, input_data, [7, 8, 8])
   else
-    lines = options['l'] == true ? input_file.lines.size.to_s.rjust(2, ' ') : ''
-    words = options['w'] == true ? input_file.split.size.to_s.rjust(2, ' ') : ''
-    bytes = options['c'] == true ? input_file.bytesize.to_s.rjust(2, ' ') : ''
-    puts lines + words + bytes + " #{one_file}"
+    puts "#{format_counts(options, input_file, [2, 2, 2])} #{one_file}"
   end
+end
+
+def format_counts(options, text, widths)
+  lines = options['l'] ? text.lines.size.to_s.rjust(widths[0], ' ') : ''
+  words = options['w'] ? text.split.size.to_s.rjust(widths[1], ' ') : ''
+  bytes = options['c'] ? text.bytesize.to_s.rjust(widths[2], ' ') : ''
+  lines + words + bytes
 end
 
 def display_multiple_data(options, files)
