@@ -63,7 +63,7 @@ def format_total_line(raw_key_sum, options)
   key_sum_without_zero = raw_key_sum.map do |key_sum|
     if key_sum.zero?
       nil
-    elsif options['l']
+    elsif options['l'] && key_sum == raw_key_sum[0]
       " #{key_sum.to_s.rjust(2, ' ')}"
     else
       key_sum.to_s.rjust(2, ' ')
