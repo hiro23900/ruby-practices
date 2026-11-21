@@ -22,7 +22,8 @@ def display_one_data(options, input_data, input_file, one_file)
       puts format_counts(options, input_data, [6, 7, 7])
     end
   else
-    puts "#{format_counts(options, input_file, [2, 2, 2])} #{one_file}"
+    space = ' ' if options.values.count(true) == 2 && options['l'] == true
+    puts "#{space}#{format_counts(options, input_file, [2, 2, 2])} #{one_file}"
   end
 end
 
