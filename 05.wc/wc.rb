@@ -57,10 +57,10 @@ def display_multiple_data(options, files)
     puts [lines, words, bytes, file].compact.join(' ')
   end
   raw_key_sum = [lines_sum, words_sum, bytes_sum]
-  format_total_line(raw_key_sum, options, max_digits)
+  format_total_line(raw_key_sum, max_digits)
 end
 
-def format_total_line(raw_key_sum, options, max_digits)
+def format_total_line(raw_key_sum, max_digits)
   key_sum_without_zero = raw_key_sum.map do |key_sum|
     if key_sum.zero?
       nil
