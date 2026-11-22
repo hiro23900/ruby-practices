@@ -22,19 +22,22 @@ def display_one_data(options, input_data, input_file, one_file)
       puts format_counts(options, input_data, [6, 7, 7])
     end
   else
-    space = ' ' if options.values.count(true) == 2 && options['l'] == true
-    puts "#{space}#{format_counts(options, input_file, [1, 1, 1])} #{one_file}"
+    puts format_counts(options, input_file, one_file)
   end
 end
 
-def format_counts(options, text, widths)
-  lines = options['l'] ? text.lines.size.to_s.rjust(widths[0], ' ') : nil
-  words = options['w'] ? text.split.size.to_s.rjust(widths[1], ' ') : nil
-  bytes = options['c'] ? text.bytesize.to_s.rjust(widths[2], ' ') : nil
-  if options == { 'l' => true, 'w' => true, 'c' => true }
-    " #{[lines, words, bytes].compact.join(' ')}"
+def format_counts(options, text, one_file)
+  max_digits = [text.lines.size, text.split.size, text.bytesize].max.to_s.length
+  if options.values.count(true) == 1
+    lines = options['l'] ? text.lines.size.to_s : nil
+    words = options['w'] ? text.split.size.to_s : nil
+    bytes = options['c'] ? text.bytesize.to_s : nil
+    [lines, words, bytes, one_file].compact.join
   else
-    [lines, words, bytes].compact.join(' ')
+    lines = options['l'] ? text.lines.size.to_s.rjust(max_digits, ' ') : nil
+    words = options['w'] ? text.split.size.to_s.rjust(max_digits, ' ') : nil
+    bytes = options['c'] ? text.bytesize.to_s.rjust(max_digits, ' ') : nil
+    [lines, words, bytes, one_file].compact.join(' ')
   end
 end
 
