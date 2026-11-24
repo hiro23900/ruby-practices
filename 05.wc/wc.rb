@@ -15,29 +15,26 @@ def main
 end
 
 def display_one_data(options, input_data, input_file, one_file)
-  if input_file.nil?
-    if options.values.count(true) == 1
-      puts format_counts(options, input_data, [2, 2, 2])
-    else
-      puts format_counts(options, input_data, [6, 7, 7])
-    end
+  if input_data
+    puts format_input_data(options, input_data)
   else
-    puts format_counts(options, input_file, one_file)
+    puts format_input_file(options, input_file, one_file)
   end
 end
 
-def format_counts(options, text, one_file)
-  max_digits = [text.lines.size, text.split.size, text.bytesize].max.to_s.length
+def format_input_data(options, text)
+  counts = { line: text.lines.size, word: text.split.size, byte: text.bytesize }
+  max_digit = [counts[:line], counts[:word], counts[:byte]].max.to_s.length
   if options.values.count(true) == 1
-    lines = options['l'] ? text.lines.size.to_s : nil
-    words = options['w'] ? text.split.size.to_s : nil
-    bytes = options['c'] ? text.bytesize.to_s : nil
-    [lines, words, bytes, one_file].compact.join
+    lines = options['l'] ? counts[:line] : nil
+    words = options['w'] ? counts[:word] : nil
+    bytes = options['c'] ? counts[:byte] : nil
+    [lines, words, bytes].compact.join(' ')
   else
-    lines = options['l'] ? text.lines.size.to_s.rjust(max_digits, ' ') : nil
-    words = options['w'] ? text.split.size.to_s.rjust(max_digits, ' ') : nil
-    bytes = options['c'] ? text.bytesize.to_s.rjust(max_digits, ' ') : nil
-    [lines, words, bytes, one_file].compact.join(' ')
+    lines = options['l'] ? counts[:line].to_s.rjust(7, ' ') : nil
+    words = options['w'] ? counts[:word].to_s.rjust(7, ' ') : nil
+    bytes = options['c'] ? counts[:byte].to_s.rjust(7, ' ') : nil
+    [lines, words, bytes].compact.join(' ')
   end
 end
 
