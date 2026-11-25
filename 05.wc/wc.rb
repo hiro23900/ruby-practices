@@ -23,18 +23,19 @@ def display_one_data(options, input_data, input_file, one_file)
 end
 
 def format_input_data(options, text)
-  counts = { line: text.lines.size, word: text.split.size, byte: text.bytesize }
-  max_digit = [counts[:line], counts[:word], counts[:byte]].max.to_s.length
+  counts = {
+    'l' => text.lines.size,
+    'w' => text.split.size,
+    'c' => text.bytesize
+  }
+
+  selected_counts = counts.select { |key, _| options[key] }.values
+
   if options.values.count(true) == 1
-    lines = options['l'] ? counts[:line] : nil
-    words = options['w'] ? counts[:word] : nil
-    bytes = options['c'] ? counts[:byte] : nil
+    selected_counts.join(' ')
   else
-    lines = options['l'] ? counts[:line].to_s.rjust(7, ' ') : nil
-    words = options['w'] ? counts[:word].to_s.rjust(7, ' ') : nil
-    bytes = options['c'] ? counts[:byte].to_s.rjust(7, ' ') : nil
+    selected_counts.map { |count| count.to_s.rjust(7, ' ') }.join(' ')
   end
-  [lines, words, bytes].compact.join(' ')
 end
 
 def display_multiple_data(options, files)
