@@ -29,13 +29,12 @@ def format_input_data(options, text)
     lines = options['l'] ? counts[:line] : nil
     words = options['w'] ? counts[:word] : nil
     bytes = options['c'] ? counts[:byte] : nil
-    [lines, words, bytes].compact.join(' ')
   else
     lines = options['l'] ? counts[:line].to_s.rjust(7, ' ') : nil
     words = options['w'] ? counts[:word].to_s.rjust(7, ' ') : nil
     bytes = options['c'] ? counts[:byte].to_s.rjust(7, ' ') : nil
-    [lines, words, bytes].compact.join(' ')
   end
+  [lines, words, bytes].compact.join(' ')
 end
 
 def display_multiple_data(options, files)
