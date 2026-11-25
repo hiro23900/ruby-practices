@@ -38,6 +38,21 @@ def format_input_data(options, text)
   end
 end
 
+def format_input_file(options, input_file, one_file)
+  counts = {
+    'l' => input_file.lines.size,
+    'w' => input_file.split.size,
+    'c' => input_file.bytesize
+  }
+  selected_counts = counts.select { |key, _| options[key] }.values
+  max_digit = counts['c'].to_s.length
+  if options.values.count(true) == 1
+    selected_counts.join(' ') << " #{one_file}"
+  else
+    selected_counts.map { |count| count.to_s.rjust(max_digit, ' ') }.join(' ') << " #{one_file}"
+  end
+end
+
 def display_multiple_data(options, files)
   lines_menbers = files.map { |file| File.read(file).lines.size }
   words_members = files.map { |file| File.read(file).split.size }
