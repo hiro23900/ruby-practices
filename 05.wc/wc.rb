@@ -78,8 +78,12 @@ def display_multiple_data(options, files)
   formatted_counts = selected_counts.map do |s_count|
     s_count.map { |s_cnt| s_cnt.to_s.rjust(max_digit, ' ') }
   end
-  p formatted_counts
 
+  files_with_sum = files << '合計'
+  files_attributes = formatted_counts.zip(files_with_sum).map do |count, file|
+    count + [file]
+  end
+  p files_attributes
 end
 
 main
