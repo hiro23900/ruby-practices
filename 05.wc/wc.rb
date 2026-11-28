@@ -62,7 +62,14 @@ def display_multiple_data(options, files)
       'c' => input_file.bytesize
     }
   end
-  puts counts
+
+  sum = {
+    'l' => counts.sum { |count| count['l'] },
+    'w' => counts.sum { |count| count['w'] },
+    'c' => counts.sum { |count| count['c'] }
+  }
+  counts_with_sum = counts + [sum]
+  puts counts_with_sum
 end
 
 main
