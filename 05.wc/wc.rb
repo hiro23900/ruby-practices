@@ -83,7 +83,8 @@ def display_multiple_data(options, files)
   files_attributes = formatted_counts.zip(files_with_sum).map do |count, file|
     count + [file]
   end
-  p files_attributes
+
+  files_attributes.each { |attribute| puts attribute.join(' ') }
 end
 
 main
