@@ -73,7 +73,13 @@ def display_multiple_data(options, files)
   selected_counts = counts_with_sum.map do |count|
     count.select { |key, _| options[key] }.values
   end
-  p selected_counts
+
+  max_digit = counts.map { |count| count['c'] }.sum.to_s.length
+  formatted_counts = selected_counts.map do |s_count|
+    s_count.map { |s_cnt| s_cnt.to_s.rjust(max_digit, ' ') }
+  end
+  p formatted_counts
+
 end
 
 main
