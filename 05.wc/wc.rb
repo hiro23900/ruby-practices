@@ -54,14 +54,7 @@ def format_input_file(options, input_file, one_file)
 end
 
 def display_multiple_data(options, files)
-  counts = files.map do |file|
-    input_file = File.read(file)
-    {
-      'l' => input_file.lines.size,
-      'w' => input_file.split.size,
-      'c' => input_file.bytesize
-    }
-  end
+  counts = list_counts(files)
 
   sum = {
     'l' => counts.sum { |count| count['l'] },
@@ -85,6 +78,17 @@ def display_multiple_data(options, files)
   end
 
   files_attributes.each { |attribute| puts attribute.join(' ') }
+end
+
+def list_counts(files)
+  files.map do |file|
+    input_file = File.read(file)
+    {
+      'l' => input_file.lines.size,
+      'w' => input_file.split.size,
+      'c' => input_file.bytesize
+    }
+  end
 end
 
 main
