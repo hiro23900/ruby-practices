@@ -2,7 +2,6 @@
 # frozen_string_literal: true
 
 require 'optparse'
-require 'debug'
 
 def main
   options = ARGV.getopts('lwc')
@@ -55,13 +54,7 @@ end
 
 def display_multiple_data(options, files)
   counts = list_counts(files)
-
-  sum = {
-    'l' => counts.sum { |count| count['l'] },
-    'w' => counts.sum { |count| count['w'] },
-    'c' => counts.sum { |count| count['c'] }
-  }
-  counts_with_sum = counts + [sum]
+  counts_with_sum = make_counts_with_sum(counts)
 
   selected_counts = counts_with_sum.map do |count|
     count.select { |key, _| options[key] }.values
@@ -89,6 +82,15 @@ def list_counts(files)
       'c' => input_file.bytesize
     }
   end
+end
+
+def make_counts_with_sum(counts)
+  sum = {
+    'l' => counts.sum { |count| count['l'] },
+    'w' => counts.sum { |count| count['w'] },
+    'c' => counts.sum { |count| count['c'] }
+  }
+  counts + [sum]
 end
 
 main
