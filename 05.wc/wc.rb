@@ -44,12 +44,12 @@ end
 
 def format_input_file(options, input_file, one_file)
   counts = {
-    'l' => input_file.lines.size,
-    'w' => input_file.split.size,
-    'c' => input_file.bytesize
+    l: input_file.lines.size,
+    w: input_file.split.size,
+    c: input_file.bytesize
   }
   selected_counts = counts.select { |key, _| options[key] }.values
-  max_digit = counts['c'].to_s.length
+  max_digit = counts[:c].to_s.length
   if options.values.count(true) == 1
     selected_counts.join(' ') << " #{one_file}"
   else
