@@ -4,7 +4,12 @@
 require 'optparse'
 
 def main
-  options = ARGV.getopts('lwc')
+  raw_options = ARGV.getopts('lwc')
+  options = {
+    l: raw_options['l'],
+    w: raw_options['w'],
+    c: raw_options['c']
+  }
   options = options.transform_values(&:!) if options.values.none?
   input_data = $stdin.read if ARGV.empty?
   one_file = ARGV[0]
@@ -23,9 +28,9 @@ end
 
 def format_input_data(options, text)
   counts = {
-    'l' => text.lines.size,
-    'w' => text.split.size,
-    'c' => text.bytesize
+    l: text.lines.size,
+    w: text.split.size,
+    c: text.bytesize
   }
 
   selected_counts = counts.select { |key, _| options[key] }.values
