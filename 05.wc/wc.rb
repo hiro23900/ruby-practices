@@ -14,8 +14,7 @@ def main
   input_data = $stdin.read if ARGV.empty?
   one_file = ARGV[0]
   input_file = File.read(ARGV[0]) if ARGV.size == 1
-  files = ARGV if ARGV.size >= 2
-  ARGV.size <= 1 ? display_one_data(options, input_data, input_file, one_file) : display_multiple_data(options, files)
+  ARGV.size <= 1 ? display_one_data(options, input_data, input_file, one_file) : display_multiple_data(options, ARGV)
 end
 
 def display_one_data(options, input_data, input_file, one_file)
@@ -60,6 +59,7 @@ def format_input_file(options, input_file, one_file)
 end
 
 def display_multiple_data(options, files)
+  files = ARGV if ARGV.size >= 2                 # 不要かも知れない
   counts = list_counts(files)
   counts_with_sum = make_counts_with_sum(counts)
 
