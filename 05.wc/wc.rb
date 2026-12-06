@@ -65,7 +65,7 @@ def display_multiple_data(options, files)
     count.select { |key, _| options[key] }.values
   end
 
-  max_digit = counts.map { |count| count['c'] }.sum.to_s.length
+  max_digit = counts.map { |count| count[:c] }.sum.to_s.length
   formatted_counts = selected_counts.map do |s_count|
     s_count.map { |s_cnt| s_cnt.to_s.rjust(max_digit, ' ') }
   end
@@ -82,18 +82,18 @@ def list_counts(files)
   files.map do |file|
     input_file = File.read(file)
     {
-      'l' => input_file.lines.size,
-      'w' => input_file.split.size,
-      'c' => input_file.bytesize
+      l: input_file.lines.size,
+      w: input_file.split.size,
+      c: input_file.bytesize
     }
   end
 end
 
 def make_counts_with_sum(counts)
   sum = {
-    'l' => counts.sum { |count| count['l'] },
-    'w' => counts.sum { |count| count['w'] },
-    'c' => counts.sum { |count| count['c'] }
+    l: counts.sum { |count| count[:l] },
+    w: counts.sum { |count| count[:w] },
+    c: counts.sum { |count| count[:c] }
   }
   counts + [sum]
 end
