@@ -19,11 +19,13 @@ def main
 end
 
 def display_one_data(options, input_data, input_file, one_file)
-  if input_data
-    puts format_input_data(options, input_data)
-  else
-    puts format_input_file(options, input_file, one_file)
-  end
+  puts(
+    if input_data
+      format_input_data(options, input_data)
+    else
+      format_input_file(options, input_file, one_file)
+    end
+  )
 end
 
 def format_input_data(options, text)
