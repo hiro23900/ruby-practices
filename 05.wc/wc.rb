@@ -11,10 +11,19 @@ def main
     c: raw_options['c']
   }
   options = options.transform_values(&:!) if options.values.none?
-  input_data = $stdin.read if ARGV.empty?
-  one_file = ARGV[0]
-  input_file = File.read(ARGV[0]) if ARGV.size == 1
-  ARGV.size <= 1 ? display_one_data(options, input_data, input_file, one_file) : display_multiple_data(options, ARGV)
+  case ARGV.size
+  when 0
+    input_data = $stdin.read
+    input_file = nil
+    one_file = nil
+    display_one_data(options, input_data, input_file, one_file)
+  when 1
+    one_file = ARGV[0]
+    input_file = File.read(ARGV[0])
+    display_one_data(options, input_data, input_file, one_file)
+  else
+    display_multiple_data(options, ARGV)
+  end
 end
 
 def display_one_data(options, input_data, input_file, one_file)
