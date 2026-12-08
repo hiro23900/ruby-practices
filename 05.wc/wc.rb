@@ -37,11 +37,7 @@ def display_one_data(options, input_data, input_file, one_file)
 end
 
 def format_input_data(options, text)
-  counts = {
-    l: text.lines.size,
-    w: text.split.size,
-    c: text.bytesize
-  }
+  counts = make_counts(text)
 
   selected_counts = counts.select { |key, _| options[key] }.values
 
@@ -52,12 +48,16 @@ def format_input_data(options, text)
   end
 end
 
-def format_input_file(options, input_file, one_file)
-  counts = {
-    l: input_file.lines.size,
-    w: input_file.split.size,
-    c: input_file.bytesize
+def make_counts(text)
+  {
+    l: text.lines.size,
+    w: text.split.size,
+    c: text.bytesize
   }
+end
+
+def format_input_file(options, input_file, one_file)
+  counts = make_counts(input_file)
   selected_counts = counts.select { |key, _| options[key] }.values
   max_digit = counts[:c].to_s.length
   if options.values.count(true) == 1
@@ -91,12 +91,7 @@ end
 
 def list_counts(files)
   files.map do |file|
-    input_file = File.read(file)
-    {
-      l: input_file.lines.size,
-      w: input_file.split.size,
-      c: input_file.bytesize
-    }
+    make_counts(File.read(file))
   end
 end
 
