@@ -68,7 +68,6 @@ def format_input_file(options, input_file, one_file)
 end
 
 def display_multiple_data(options, files)
-  files = ARGV if ARGV.size >= 2                 # 不要かも知れない
   counts = list_counts(files)
   counts_with_sum = make_counts_with_sum(counts)
 
